@@ -12,13 +12,13 @@ import { colors } from '../styles/theme';
 
 const CTASlide = () => {
   return (
-    <Slide 
+    <Slide
       id="cta"
       background="radial-gradient(ellipse at 50% 30%, #150812 0%, #0A0A0F 50%, #050508 100%)"
     >
       {/* Particles */}
       <ParticleField count={100} color="rgba(188, 0, 23, 0.35)" maxSize={3} />
-      
+
       {/* Morphing blobs */}
       <motion.div
         style={{ position: 'absolute', top: '20%', left: '10%', opacity: 0.2 }}
@@ -28,7 +28,7 @@ const CTASlide = () => {
       >
         <MorphingBlob size={400} color={colors.rocketRed} opacity={0.15} speed={10} />
       </motion.div>
-      
+
       {/* Glows */}
       <GlowOrb size={600} color={colors.rocketRed} x="50%" y="35%" blur={200} opacity={0.15} />
 
@@ -61,18 +61,37 @@ const CTASlide = () => {
           </motion.div>
         </FloatingElement>
 
+        <motion.span
+          style={{
+            fontSize: 12,
+            fontWeight: 600,
+            color: colors.rocketRed,
+            textTransform: 'uppercase',
+            letterSpacing: '0.2em',
+            marginBottom: 15,
+            display: 'block',
+            marginTop: 20
+          }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          THE ASK
+        </motion.span>
+
         {/* Main message */}
         <RevealMask delay={0.3} direction="up">
           <h1 style={{
             fontSize: 'clamp(3rem, 7vw, 5.5rem)',
             fontWeight: 900,
-            marginTop: 30,
+            marginTop: 10,
             marginBottom: 20,
             lineHeight: 1,
             color: colors.rocketRed,
             textShadow: `0 0 60px ${colors.rocketRed}50`
           }}>
-            Let's Talk
+            Join the
+            <span style={{ display: 'block', color: colors.white }}>Revolution.</span>
           </h1>
         </RevealMask>
 
@@ -106,8 +125,8 @@ const CTASlide = () => {
           viewport={{ once: true }}
           transition={{ delay: 0.6 }}
         >
-          <span style={{ 
-            fontSize: 14, 
+          <span style={{
+            fontSize: 14,
             color: colors.white50,
             display: 'block',
             marginBottom: 10
@@ -163,7 +182,7 @@ const CTASlide = () => {
                 gap: 10,
                 boxShadow: `0 0 40px ${colors.rocketRedGlow}`
               }}
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
                 boxShadow: `0 0 60px ${colors.rocketRedGlow}`
               }}
@@ -189,7 +208,7 @@ const CTASlide = () => {
                 alignItems: 'center',
                 gap: 10
               }}
-              whileHover={{ 
+              whileHover={{
                 borderColor: colors.rocketRed,
                 color: colors.rocketRed,
                 scale: 1.05

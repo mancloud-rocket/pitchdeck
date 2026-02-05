@@ -1,264 +1,275 @@
-import { motion } from 'framer-motion';
-import { Slide, SlideContent } from '../components/Slide';
-import { GlowOrb } from '../components/animations/ParticleField';
-import { Card3D, RevealMask, StaggerContainer, StaggerItem } from '../components/animations/AdvancedAnimations';
+import { motion, useInView } from 'framer-motion';
+import { useRef, useEffect } from 'react';
+import { Slide } from '../components/Slide';
+import { RevealMask } from '../components/animations/AdvancedAnimations';
 import { colors } from '../styles/theme';
 
 // ═══════════════════════════════════════════════════════════════
-// SLIDE 07 - PRODUCT SUITE
-// Cleaner, less text per card
+// SLIDE 07 - PRODUCT SUITE (YC-Ready)
+// CEO-level storytelling with ecosystem narrative
 // ═══════════════════════════════════════════════════════════════
 
 const ProductsSlide = () => {
-  const products = [
-    {
-      name: 'RPA Studio',
-      icon: '🎨',
-      tagline: 'Build',
-      desc: 'Visual drag-and-drop builder',
-      highlight: '500+ commands',
-      color: colors.rocketRed
-    },
-    {
-      name: 'Orchestrator',
-      icon: '🎛️',
-      tagline: 'Scale',
-      desc: 'Deploy & monitor everywhere',
-      highlight: 'Cloud + On-prem',
-      color: colors.rocketRed
-    },
-    {
-      name: 'Saturn Studio',
-      icon: '🪐',
-      tagline: 'Agents',
-      desc: 'AI that reasons & acts',
-      highlight: 'Human-in-Loop',
-      color: colors.rocketRed
-    },
-    {
-      name: 'AI Studio',
-      icon: '🧠',
-      tagline: 'Intelligence',
-      desc: 'Process any document',
-      highlight: '88% faster',
-      color: colors.rocketRed
-    },
-    {
-      name: 'Xperience',
-      icon: '📋',
-      tagline: 'Forms',
-      desc: 'Smart forms → automation',
-      highlight: 'No-code',
-      color: colors.rocketRed
+  const videoRef = useRef(null);
+  const containerRef = useRef(null);
+  const isInView = useInView(containerRef, { amount: 0.5 }); // Trigger when 50% visible
+
+  useEffect(() => {
+    if (isInView && videoRef.current) {
+      videoRef.current.currentTime = 0;
+      videoRef.current.play();
     }
+  }, [isInView]);
+
+  const products = [
+    { name: 'RPA Studio', stat: '500+ commands', desc: 'Visual builder' },
+    { name: 'Orchestrator', stat: 'Cloud + On-prem', desc: 'Deploy anywhere' },
+    { name: 'Saturn Studio', stat: 'Human-in-Loop', desc: 'AI Agents' },
+    { name: 'AI Studio', stat: '88% faster', desc: 'Document AI' },
+    { name: 'Xperience', stat: 'No-code', desc: 'Smart forms' }
   ];
 
   return (
-    <Slide 
+    <Slide
       id="products"
-      background="linear-gradient(180deg, #0D1117 0%, #050508 100%)"
+      background="#050508"
     >
-      <GlowOrb size={400} color={colors.rocketRed} x="50%" y="50%" blur={180} opacity={0.08} />
-
-      <SlideContent>
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: 50 }}>
-          <motion.span
-            style={{
-              fontSize: 12,
-              fontWeight: 600,
-              color: colors.white50,
-              textTransform: 'uppercase',
-              letterSpacing: '0.2em',
-              marginBottom: 15,
-              display: 'block'
-            }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            The Platform
-          </motion.span>
-
-          <RevealMask delay={0.1} direction="up">
-            <h2 style={{
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 800
-            }}>
-              One <span style={{ color: colors.rocketRed }}>Complete</span> Suite
-            </h2>
-          </RevealMask>
-        </div>
-
-        {/* Products - 5 columns, minimal */}
-        <StaggerContainer staggerDelay={0.08} initialDelay={0.2}>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(5, 1fr)',
-            gap: 20
-          }}>
-            {products.map((product, i) => (
-              <StaggerItem key={i}>
-                <Card3D intensity={12}>
-                  <motion.div
-                    style={{
-                      padding: '30px 20px',
-                      background: colors.dark700,
-                      borderRadius: 20,
-                      border: `1px solid ${colors.white10}`,
-                      height: '100%',
-                      position: 'relative',
-                      overflow: 'hidden',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      textAlign: 'center'
-                    }}
-                    whileHover={{
-                      borderColor: colors.rocketRed + '50',
-                      y: -10,
-                      boxShadow: `0 20px 60px ${colors.rocketRed}15`
-                    }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {/* Top accent */}
-                    <motion.div
-                      style={{
-                        position: 'absolute',
-                        top: 0,
-                        left: '50%',
-                        transform: 'translateX(-50%)',
-                        width: 40,
-                        height: 3,
-                        background: colors.rocketRed,
-                        borderRadius: '0 0 3px 3px'
-                      }}
-                      initial={{ scaleX: 0 }}
-                      whileInView={{ scaleX: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.4 + (i * 0.08) }}
-                    />
-
-                    {/* Icon */}
-                    <motion.div
-                      style={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: 16,
-                        background: `${colors.rocketRed}15`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: 28,
-                        marginBottom: 16
-                      }}
-                      whileHover={{ scale: 1.1, rotate: 5 }}
-                    >
-                      {product.icon}
-                    </motion.div>
-
-                    {/* Tagline */}
-                    <span style={{
-                      fontSize: 10,
-                      fontWeight: 700,
-                      color: colors.rocketRed,
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.15em',
-                      marginBottom: 6
-                    }}>
-                      {product.tagline}
-                    </span>
-
-                    {/* Name */}
-                    <h3 style={{
-                      fontSize: 16,
-                      fontWeight: 800,
-                      color: colors.white,
-                      marginBottom: 8
-                    }}>
-                      {product.name}
-                    </h3>
-
-                    {/* Short description */}
-                    <p style={{
-                      fontSize: 12,
-                      color: colors.white50,
-                      lineHeight: 1.4,
-                      marginBottom: 12,
-                      flex: 1
-                    }}>
-                      {product.desc}
-                    </p>
-
-                    {/* Highlight badge */}
-                    <span style={{
-                      fontSize: 10,
-                      fontWeight: 600,
-                      padding: '5px 12px',
-                      background: `${colors.rocketRed}20`,
-                      color: colors.rocketRed,
-                      borderRadius: 12
-                    }}>
-                      {product.highlight}
-                    </span>
-                  </motion.div>
-                </Card3D>
-              </StaggerItem>
-            ))}
-          </div>
-        </StaggerContainer>
-
-        {/* Flow diagram - simplified */}
-        <motion.div
+      {/* FULLSCREEN VIDEO BACKGROUND */}
+      <div
+        ref={containerRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          overflow: 'hidden'
+        }}
+      >
+        <video
+          ref={videoRef}
+          src="/assets/videos/Professional_technology_product_202602052341_.mp4"
+          muted
+          playsInline
+          loop={false}
           style={{
-            marginTop: 50,
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: 20
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            objectPosition: 'center right'
+          }}
+        />
+
+        {/* Dark gradient overlay for text readability */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(90deg, rgba(5,5,8,0.97) 0%, rgba(5,5,8,0.85) 35%, rgba(5,5,8,0.3) 55%, transparent 75%)',
+          pointerEvents: 'none'
+        }} />
+      </div>
+
+      {/* Subtle floating particles */}
+      <FloatingParticles />
+
+      {/* LEFT: Content Zone */}
+      <div style={{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        bottom: 0,
+        width: '50%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingLeft: '4vw',
+        zIndex: 10
+      }}>
+        {/* Storytelling Tag */}
+        <motion.span
+          style={{
+            fontSize: 14,
+            fontWeight: 800,
+            color: colors.rocketRed,
+            textTransform: 'uppercase',
+            letterSpacing: '0.3em',
+            marginBottom: 20
+          }}
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+        >
+          THE PLATFORM
+        </motion.span>
+
+        {/* Massive Headline */}
+        <RevealMask delay={0.1} direction="up">
+          <h2 style={{
+            fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+            fontWeight: 900,
+            lineHeight: 1.0,
+            marginBottom: 20
+          }}>
+            Build Once.
+            <br />
+            <span style={{
+              color: colors.rocketRed,
+              textShadow: `0 0 60px ${colors.rocketRed}50`
+            }}>Scale Everywhere.</span>
+          </h2>
+        </RevealMask>
+
+        {/* Subheadline - The Hook */}
+        <motion.p
+          style={{
+            fontSize: 17,
+            fontWeight: 400,
+            color: colors.white70,
+            lineHeight: 1.6,
+            maxWidth: 480,
+            marginBottom: 40
           }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.6 }}
+          transition={{ delay: 0.3 }}
         >
-          {[
-            { step: '1', label: 'Build' },
-            { step: '2', label: 'Add AI' },
-            { step: '3', label: 'Deploy' },
-            { step: '4', label: 'Scale' }
-          ].map((item, i) => (
+          The only platform where <strong style={{ color: colors.white }}>business users build</strong>,
+          {' '}<strong style={{ color: colors.white }}>AI enhances</strong>,
+          {' '}and <strong style={{ color: colors.white }}>IT governs</strong> —
+          {' '}all in one unified workflow.
+        </motion.p>
+
+        {/* 5 Product Mini-Cards (Horizontal) */}
+        <motion.div
+          style={{
+            display: 'flex',
+            gap: 12,
+            marginBottom: 35,
+            flexWrap: 'wrap'
+          }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+        >
+          {products.map((product, i) => (
             <motion.div
               key={i}
-              style={{ display: 'flex', alignItems: 'center', gap: 20 }}
+              style={{
+                padding: '14px 16px',
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.08)',
+                borderRadius: 10,
+                minWidth: 110,
+                textAlign: 'center'
+              }}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 + (i * 0.07) }}
+              whileHover={{
+                borderColor: colors.rocketRed + '60',
+                background: 'rgba(188,0,23,0.08)'
+              }}
             >
               <div style={{
-                width: 50,
-                height: 50,
-                borderRadius: '50%',
-                background: `${colors.rocketRed}20`,
-                border: `2px solid ${colors.rocketRed}40`,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexDirection: 'column'
+                fontSize: 13,
+                fontWeight: 800,
+                color: colors.white,
+                marginBottom: 4
               }}>
-                <span style={{ fontSize: 16, fontWeight: 800, color: colors.rocketRed }}>
-                  {item.step}
-                </span>
+                {product.name}
               </div>
-              <span style={{ fontSize: 13, color: colors.white50, minWidth: 50 }}>
-                {item.label}
-              </span>
-              {i < 3 && (
-                <span style={{ color: colors.rocketRed, fontSize: 20 }}>→</span>
-              )}
+              <div style={{
+                fontSize: 10,
+                fontWeight: 600,
+                color: colors.rocketRed,
+                marginBottom: 2
+              }}>
+                {product.stat}
+              </div>
+              <div style={{
+                fontSize: 9,
+                color: colors.white40
+              }}>
+                {product.desc}
+              </div>
             </motion.div>
           ))}
         </motion.div>
-      </SlideContent>
+
+        {/* Ecosystem/Moat Stat */}
+        <motion.div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 15,
+            padding: '16px 22px',
+            background: `linear-gradient(90deg, ${colors.rocketRed}15, transparent)`,
+            borderLeft: `3px solid ${colors.rocketRed}`,
+            borderRadius: '0 8px 8px 0'
+          }}
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.8 }}
+        >
+          <div>
+            <div style={{
+              fontSize: 13,
+              color: colors.white70,
+              marginBottom: 4
+            }}>
+              Customers using <strong style={{ color: colors.white }}>3+ modules</strong>
+            </div>
+            <div style={{
+              display: 'flex',
+              gap: 25
+            }}>
+              <span>
+                <strong style={{ fontSize: 22, fontWeight: 900, color: colors.rocketRed }}>47%</strong>
+                <span style={{ fontSize: 11, color: colors.white50, marginLeft: 5 }}>higher retention</span>
+              </span>
+              <span>
+                <strong style={{ fontSize: 22, fontWeight: 900, color: colors.rocketRed }}>2.3x</strong>
+                <span style={{ fontSize: 11, color: colors.white50, marginLeft: 5 }}>ACV</span>
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </Slide>
   );
 };
+
+// Subtle floating particles for ambient motion
+const FloatingParticles = () => (
+  <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 5, pointerEvents: 'none' }}>
+    {Array.from({ length: 20 }).map((_, i) => (
+      <motion.div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: `${Math.random() * 45}%`,
+          top: `${Math.random() * 100}%`,
+          width: 2,
+          height: 2,
+          borderRadius: '50%',
+          background: '#fff',
+          opacity: 0.15
+        }}
+        animate={{
+          y: [0, -30, 0],
+          opacity: [0.1, 0.25, 0.1]
+        }}
+        transition={{
+          duration: 6 + Math.random() * 4,
+          repeat: Infinity,
+          ease: 'easeInOut',
+          delay: Math.random() * 3
+        }}
+      />
+    ))}
+  </div>
+);
 
 export default ProductsSlide;

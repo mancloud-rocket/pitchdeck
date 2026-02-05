@@ -35,7 +35,7 @@ const TeamSlide = () => {
   ];
 
   return (
-    <Slide 
+    <Slide
       id="team"
       background="linear-gradient(135deg, #0D1117 0%, #050508 100%)"
     >
@@ -59,7 +59,7 @@ const TeamSlide = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            The Team
+            THE ARCHITECTS
           </motion.span>
 
           <RevealMask delay={0.1} direction="up">
@@ -67,8 +67,8 @@ const TeamSlide = () => {
               fontSize: 'clamp(2rem, 4vw, 3rem)',
               fontWeight: 800
             }}>
-              <span style={{ color: colors.rocketRed }}>60+ combined years</span>
-              <span style={{ display: 'block' }}>building enterprise software</span>
+              <span style={{ color: colors.rocketRed }}>Built by Veterans.</span>
+              <span style={{ display: 'block', color: colors.white }}>Driven by Vision.</span>
             </h2>
           </RevealMask>
         </div>

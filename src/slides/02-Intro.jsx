@@ -1,174 +1,202 @@
 import { motion } from 'framer-motion';
 import { Slide, SlideContent } from '../components/Slide';
-import { GlowOrb } from '../components/animations/ParticleField';
-import { BrainExplosion } from '../components/animations/BrainExplosion';
 import { Card3D, RevealMask, StaggerContainer, StaggerItem } from '../components/animations/AdvancedAnimations';
 import { colors } from '../styles/theme';
 
 // ═══════════════════════════════════════════════════════════════
-// SLIDE 02 - WHAT WE DO
-// Products below, brain on right - clean layout
+// SLIDE 02 - WHAT WE DO (CINEMATIC)
+// Asymmetric layout optimized for video negative space
 // ═══════════════════════════════════════════════════════════════
 
 const IntroSlide = () => {
   return (
-    <Slide 
-      id="intro"
-      background="linear-gradient(180deg, #0D1117 0%, #050508 100%)"
-    >
-      <GlowOrb size={500} color={colors.rocketRed} x="70%" y="40%" blur={200} opacity={0.1} />
+    <Slide id="intro" background="#050508">
+      {/* Video Background */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        zIndex: 0,
+        overflow: 'hidden'
+      }}>
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover'
+          }}
+        >
+          <source src="/assets/videos/Cinematic_slowmotion_launch_202602052227_901.mp4" type="video/mp4" />
+        </video>
 
-      <SlideContent style={{ justifyContent: 'center', height: '100%' }}>
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: '1.2fr 1fr', 
-          gap: 60, 
-          alignItems: 'center',
-          maxWidth: 1200
-        }}>
-          {/* Left - Text content + Products */}
-          <div>
-            {/* Section tag */}
-            <motion.div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                marginBottom: 25,
-                padding: '8px 20px',
-                background: colors.white05,
-                borderRadius: 20,
-                fontSize: 12,
-                fontWeight: 600,
-                color: colors.white50,
-                textTransform: 'uppercase',
-                letterSpacing: '0.15em'
-              }}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <span style={{ 
-                width: 6, 
-                height: 6, 
-                background: colors.rocketRed, 
-                borderRadius: '50%',
-                boxShadow: `0 0 10px ${colors.rocketRed}`
-              }} />
-              What We Do
-            </motion.div>
+        {/* Subtle Gradient Overlay - ensuring text readability on the left */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(90deg, #050508 0%, rgba(5,5,8,0.7) 30%, transparent 80%)',
+          zIndex: 1
+        }} />
+      </div>
 
-            {/* Main statement */}
-            <RevealMask delay={0.2} direction="up">
-              <h2 style={{
-                fontSize: 'clamp(2rem, 4vw, 3.2rem)',
-                fontWeight: 800,
-                lineHeight: 1.1,
-                marginBottom: 20
-              }}>
-                We build <span style={{ color: colors.rocketRed }}>AI agents</span> that
-                <span style={{ display: 'block' }}>automate enterprise work</span>
-              </h2>
-            </RevealMask>
+      <SlideContent style={{
+        height: '100%',
+        justifyContent: 'center',
+        paddingLeft: '8vw', // Generous left padding for asymmetric balance
+        zIndex: 10
+      }}>
+        <div style={{ maxWidth: '45vw' }}> {/* Constrained width to live in the "dark void" */}
 
-            {/* Elaboration */}
-            <motion.p
-              style={{
-                fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)',
-                color: colors.white50,
-                maxWidth: 480,
-                lineHeight: 1.7,
-                marginBottom: 35
-              }}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-            >
-              Our platform combines <strong style={{ color: colors.white }}>traditional RPA</strong> with 
-              <strong style={{ color: colors.white }}> Agentic AI</strong> that can reason, interpret, and make decisions.
-            </motion.p>
-
-            {/* Products grid - BELOW the text */}
-            <StaggerContainer staggerDelay={0.08} initialDelay={0.5}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12 }}>
-                {[
-                  { icon: '🤖', name: 'RPA Studio', desc: '500+ Commands' },
-                  { icon: '🧠', name: 'AI Agents', desc: 'Saturn + AI Studio' },
-                  { icon: '🎛️', name: 'Orchestrator', desc: 'Scale Infinitely' },
-                  { icon: '📋', name: 'Xperience', desc: 'Smart Forms' }
-                ].map((item, i) => (
-                  <StaggerItem key={i}>
-                    <Card3D intensity={10}>
-                      <motion.div
-                        style={{
-                          padding: '16px 14px',
-                          background: colors.dark600,
-                          borderRadius: 14,
-                          border: `1px solid ${colors.white10}`,
-                          textAlign: 'center'
-                        }}
-                        whileHover={{ 
-                          borderColor: colors.rocketRed + '50',
-                          background: colors.dark500,
-                          y: -5
-                        }}
-                      >
-                        <span style={{ fontSize: 26, display: 'block', marginBottom: 8 }}>
-                          {item.icon}
-                        </span>
-                        <span style={{ 
-                          fontSize: 12, 
-                          fontWeight: 700, 
-                          color: colors.white,
-                          display: 'block',
-                          marginBottom: 2
-                        }}>
-                          {item.name}
-                        </span>
-                        <span style={{ fontSize: 10, color: colors.white50 }}>
-                          {item.desc}
-                        </span>
-                      </motion.div>
-                    </Card3D>
-                  </StaggerItem>
-                ))}
-              </div>
-            </StaggerContainer>
-
-            {/* Time to value */}
-            <motion.div
-              style={{
-                marginTop: 25,
-                padding: '14px 20px',
-                background: `linear-gradient(135deg, ${colors.rocketRed}12, transparent)`,
-                borderLeft: `3px solid ${colors.rocketRed}`,
-                borderRadius: '0 10px 10px 0',
-                display: 'inline-block'
-              }}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8 }}
-            >
-              <span style={{ fontSize: 12, color: colors.white50 }}>First automation live in </span>
-              <span style={{ fontSize: 20, fontWeight: 800, color: colors.rocketRed }}>48 hours</span>
-            </motion.div>
-          </div>
-
-          {/* Right - Brain Animation */}
+          {/* Section tag - Ultra Minimal */}
           <motion.div
             style={{
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center'
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 12,
+              marginBottom: 30,
+              padding: '6px 18px',
+              background: 'rgba(255, 255, 255, 0.03)',
+              borderRadius: 30,
+              fontSize: 11,
+              fontWeight: 700,
+              color: colors.rocketRed,
+              textTransform: 'uppercase',
+              letterSpacing: '0.2em',
+              border: '1px solid rgba(255, 255, 255, 0.05)'
             }}
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <span style={{
+              width: 5,
+              height: 5,
+              background: colors.rocketRed,
+              borderRadius: '50%',
+              boxShadow: `0 0 10px ${colors.rocketRed}`
+            }} />
+            THE MISSION
+          </motion.div>
+
+          {/* Headline - Large & Cinematic */}
+          <RevealMask delay={0.2} direction="up">
+            <h2 style={{
+              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+              fontWeight: 900,
+              lineHeight: 1,
+              marginBottom: 25,
+              color: colors.white,
+              letterSpacing: '-0.02em',
+              textShadow: '0 10px 30px rgba(0,0,0,0.5)'
+            }}>
+              From Rigid Bots to
+              <span style={{ display: 'block', color: colors.rocketRed }}>
+                Fluid Intelligence.
+              </span>
+            </h2>
+          </RevealMask>
+
+          {/* Value Prop Body */}
+          <motion.p
+            style={{
+              fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
+              color: 'rgba(255,255,255,0.5)',
+              lineHeight: 1.6,
+              marginBottom: 45,
+              fontWeight: 400
+            }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.4 }}
+          >
+            The production-grade platform connecting
+            <strong style={{ color: colors.white, fontWeight: 600 }}> traditional RPA legacy systems </strong>
+            with modern <strong style={{ color: colors.white, fontWeight: 600 }}>Agentic Intelligence</strong>.
+          </motion.p>
+
+          {/* Product Cards Grid - Refined Glassmorphism */}
+          <StaggerContainer staggerDelay={0.1} initialDelay={0.6}>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(2, 1fr)',
+              gap: 16,
+              marginBottom: 40
+            }}>
+              {[
+                { icon: 'n', name: 'RPA Studio', desc: '500+ Deep Commands' },
+                { icon: 'i', name: 'AI Agents', desc: 'Autonomous Reasoning' },
+                { icon: 'o', name: 'Orchestrator', desc: 'Enterprise-grade Scale' },
+                { icon: 's', name: 'Xperience', desc: 'Adaptive Smart Forms' }
+              ].map((item, i) => (
+                <StaggerItem key={i}>
+                  <Card3D intensity={5}>
+                    <motion.div
+                      style={{
+                        padding: '20px',
+                        background: 'rgba(255, 255, 255, 0.02)',
+                        backdropFilter: 'blur(10px)',
+                        borderRadius: 16,
+                        border: '1px solid rgba(255, 255, 255, 0.05)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 15
+                      }}
+                      whileHover={{
+                        borderColor: colors.rocketRed + '30',
+                        background: 'rgba(255, 255, 255, 0.05)',
+                        y: -4
+                      }}
+                    >
+                      <div style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: 10,
+                        background: `${colors.rocketRed}15`,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        fontSize: 18,
+                        color: colors.rocketRed
+                      }}>
+                        {item.icon === 'n' ? '⚙️' : item.icon === 'i' ? '🧠' : item.icon === 'o' ? '🕸️' : '📋'}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight: 700, fontSize: 13, color: colors.white }}>{item.name}</div>
+                        <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>{item.desc}</div>
+                      </div>
+                    </motion.div>
+                  </Card3D>
+                </StaggerItem>
+              ))}
+            </div>
+          </StaggerContainer>
+
+          {/* Achievement Badge */}
+          <motion.div
+            style={{
+              padding: '12px 24px',
+              background: 'rgba(188, 0, 23, 0.08)',
+              border: `1px solid ${colors.rocketRed}30`,
+              backdropFilter: 'blur(5px)',
+              borderRadius: 40,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 10
+            }}
+            initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ delay: 0.3, duration: 0.8 }}
+            transition={{ delay: 1 }}
           >
-            <BrainExplosion size={420} />
+            <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.6)', fontWeight: 500 }}>
+              First automation live in
+            </span>
+            <span style={{ fontSize: 16, fontWeight: 900, color: colors.rocketRed, letterSpacing: '0.02em' }}>
+              48 HOURS
+            </span>
           </motion.div>
         </div>
       </SlideContent>

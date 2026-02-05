@@ -108,3 +108,4 @@ export const LogoMark = ({ size = 30 }) => (
 
 export default Logo;
 
+

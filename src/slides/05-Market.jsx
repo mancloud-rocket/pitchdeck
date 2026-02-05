@@ -7,76 +7,53 @@ import { colors } from '../styles/theme';
 
 // ═══════════════════════════════════════════════════════════════
 // SLIDE 05 - MARKET OPPORTUNITY
-// Fixed layout - no overlapping
+// Simplified CEO-level narrative
 // ═══════════════════════════════════════════════════════════════
 
 const MarketSlide = () => {
   const [hoveredMarket, setHoveredMarket] = useState(null);
 
   const markets = [
-    { 
-      id: 'tam', 
-      label: 'TAM', 
-      value: 50, 
+    {
+      id: 'global',
+      label: 'Global Market',
+      value: 50,
       suffix: 'B',
-      desc: 'Global IPA Market 2030',
+      desc: 'Intelligent Automation 2030',
       size: 260
     },
-    { 
-      id: 'sam', 
-      label: 'SAM', 
-      value: 8, 
+    {
+      id: 'regional',
+      label: 'LATAM + Spain',
+      value: 8,
       suffix: 'B',
-      desc: 'LATAM + Spain Enterprise',
+      desc: 'Our Core Addressable Space',
       size: 200
     },
-    { 
-      id: 'som', 
-      label: 'SOM', 
-      value: 500, 
+    {
+      id: 'projection',
+      label: 'Rocketbot Goal',
+      value: 50,
       suffix: 'M',
-      desc: '5-Year Achievable',
-      size: 150
+      desc: '5-Year Revenue Projection',
+      size: 150,
+      share: '0.625% Share'
     }
   ];
 
   return (
-    <Slide 
+    <Slide
       id="market"
       background="radial-gradient(ellipse at 30% 40%, #1a0508 0%, #0A0A0F 50%, #050508 100%)"
     >
-      {/* Background blob */}
+      <Starfield />
+
+      {/* Floating particles background */}
       <motion.div
-        style={{ position: 'absolute', top: '5%', left: '0%', opacity: 0.15 }}
+        style={{ position: 'absolute', top: '5%', left: '0%', opacity: 0.1 }}
       >
         <MorphingBlob size={600} color={colors.rocketRed} opacity={0.15} speed={12} />
       </motion.div>
-
-      {/* Floating particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
-        <motion.div
-          key={i}
-          style={{
-            position: 'absolute',
-            width: 2 + Math.random() * 3,
-            height: 2 + Math.random() * 3,
-            borderRadius: '50%',
-            background: colors.rocketRed,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            opacity: 0.2
-          }}
-          animate={{
-            y: [-15, 15, -15],
-            opacity: [0.1, 0.4, 0.1]
-          }}
-          transition={{
-            duration: 3 + Math.random() * 2,
-            delay: Math.random() * 2,
-            repeat: Infinity
-          }}
-        />
-      ))}
 
       <SlideContent>
         {/* Header */}
@@ -87,7 +64,7 @@ const MarketSlide = () => {
               fontWeight: 600,
               color: colors.rocketRed,
               textTransform: 'uppercase',
-              letterSpacing: '0.2em',
+              letterSpacing: '0.25em',
               marginBottom: 10,
               display: 'block'
             }}
@@ -95,31 +72,29 @@ const MarketSlide = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            Market Opportunity
+            THE ARENA
           </motion.span>
 
           <RevealMask delay={0.1} direction="up">
             <h2 style={{
-              fontSize: 'clamp(2.5rem, 5vw, 4rem)',
+              fontSize: 'clamp(2.5rem, 5vw, 3.8rem)',
               fontWeight: 900,
-              marginBottom: 0
+              marginBottom: 0,
+              color: colors.white
             }}>
-              A <span style={{ 
-                color: colors.rocketRed,
-                textShadow: `0 0 60px ${colors.rocketRed}50`
-              }}>$50 Billion</span> opportunity
+              A <span style={{ color: colors.rocketRed }}>$50B Tide</span>.
+              <br />A Regional Monopoly.
             </h2>
           </RevealMask>
         </div>
 
-        {/* TAM/SAM/SOM - Horizontal row, no overlap */}
-        <div style={{ 
+        {/* Simplified Market Visual */}
+        <div style={{
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'flex-end',
-          gap: 50,
-          marginBottom: 50,
-          padding: '0 5%'
+          gap: 60,
+          marginBottom: 60
         }}>
           {markets.map((market, i) => (
             <motion.div
@@ -127,169 +102,154 @@ const MarketSlide = () => {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                alignItems: 'center'
+                alignItems: 'center',
+                position: 'relative'
               }}
-              initial={{ scale: 0, opacity: 0 }}
+              initial={{ scale: 0.8, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ 
-                type: 'spring',
-                stiffness: 100,
-                delay: 0.3 + (i * 0.15)
-              }}
+              transition={{ delay: 0.2 + (i * 0.1) }}
               onMouseEnter={() => setHoveredMarket(market.id)}
               onMouseLeave={() => setHoveredMarket(null)}
             >
-              {/* 3D Sphere */}
+              {/* The Sphere */}
               <motion.div
                 style={{
                   width: market.size,
                   height: market.size,
                   borderRadius: '50%',
                   background: `
-                    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.12) 0%, transparent 40%),
-                    radial-gradient(ellipse at 70% 80%, rgba(0,0,0,0.4) 0%, transparent 50%),
-                    radial-gradient(circle at 50% 50%, ${colors.rocketRed}35 0%, ${colors.rocketRed}12 50%, #200508 100%)
+                    radial-gradient(circle at 30% 30%, rgba(255,255,255,0.1) 0%, transparent 60%),
+                    radial-gradient(circle at 50% 50%, ${market.id === 'projection' ? colors.rocketRed : 'rgba(255,255,255,0.05)'} 0%, transparent 100%)
                   `,
-                  border: `2px solid ${colors.rocketRed}40`,
-                  boxShadow: hoveredMarket === market.id 
-                    ? `0 0 80px ${colors.rocketRed}40, inset 0 0 60px ${colors.rocketRed}25`
-                    : `0 0 40px ${colors.rocketRed}20, inset 0 0 40px ${colors.rocketRed}15`,
+                  border: `1px solid ${market.id === 'projection' ? colors.rocketRed : 'rgba(255,255,255,0.15)'}`,
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  cursor: 'pointer',
-                  position: 'relative'
+                  position: 'relative',
+                  overflow: 'hidden',
+                  boxShadow: market.id === 'projection' ? `0 0 50px ${colors.rocketRed}30` : 'none'
                 }}
-                whileHover={{ scale: 1.08 }}
-                transition={{ duration: 0.3 }}
+                animate={hoveredMarket === market.id ? {
+                  scale: 1.05,
+                  borderColor: market.id === 'projection' ? colors.rocketRed : 'rgba(255,255,255,0.4)',
+                  boxShadow: market.id === 'projection' ? `0 0 70px ${colors.rocketRed}50` : '0 0 40px rgba(255,255,255,0.1)'
+                } : {}}
               >
-                {/* Reflection highlight */}
-                <div style={{
-                  position: 'absolute',
-                  top: '8%',
-                  left: '12%',
-                  width: '35%',
-                  height: '20%',
-                  borderRadius: '50%',
-                  background: 'linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 100%)',
-                  filter: 'blur(6px)'
-                }} />
+                {/* Percentage Badge for Projection */}
+                {market.share && (
+                  <motion.div
+                    style={{
+                      position: 'absolute',
+                      top: '15%',
+                      background: colors.rocketRed,
+                      padding: '4px 8px',
+                      borderRadius: 4,
+                      fontSize: 9,
+                      fontWeight: 800,
+                      color: colors.white
+                    }}
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    {market.share}
+                  </motion.div>
+                )}
 
-                {/* Content */}
                 <span style={{
-                  fontSize: market.size > 200 ? 13 : 11,
-                  fontWeight: 600,
-                  color: colors.white50,
+                  fontSize: 10,
+                  fontWeight: 700,
+                  color: market.id === 'projection' ? colors.white : 'rgba(255,255,255,0.4)',
                   textTransform: 'uppercase',
-                  letterSpacing: '0.12em'
+                  letterSpacing: '0.1em',
+                  marginBottom: 5
                 }}>
                   {market.label}
                 </span>
                 <span style={{
-                  fontSize: market.size > 220 ? 48 : market.size > 170 ? 38 : 28,
+                  fontSize: market.size > 200 ? 50 : 36,
                   fontWeight: 900,
                   color: colors.white,
-                  lineHeight: 1,
-                  margin: '5px 0',
-                  textShadow: `0 0 25px ${colors.rocketRed}`
+                  lineHeight: 1
                 }}>
                   ${market.value}{market.suffix}
                 </span>
+              </motion.div>
+
+              {/* Label Below */}
+              <div style={{ marginTop: 20, textAlign: 'center' }}>
                 <span style={{
-                  fontSize: market.size > 200 ? 11 : 9,
-                  color: colors.white50,
-                  textAlign: 'center',
-                  maxWidth: '75%'
+                  fontSize: 12,
+                  color: market.id === 'projection' ? colors.white : 'rgba(255,255,255,0.4)',
+                  fontWeight: 500
                 }}>
                   {market.desc}
                 </span>
-
-                {/* Pulse ring */}
-                <motion.div
-                  style={{
-                    position: 'absolute',
-                    inset: -8,
-                    borderRadius: '50%',
-                    border: `1px solid ${colors.rocketRed}`
-                  }}
-                  initial={{ scale: 1, opacity: 0.4 }}
-                  animate={{ scale: 1.2, opacity: 0 }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                />
-              </motion.div>
+              </div>
             </motion.div>
           ))}
         </div>
 
-        {/* Market drivers */}
-        <motion.div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            gap: 30,
-            marginTop: 20
-          }}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.7 }}
-        >
+        {/* Key Realities (Replacing drivers with direct statements) */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: 30,
+          marginTop: 20
+        }}>
           {[
-            { stat: '80%', label: 'enterprises accelerating automation' },
-            { stat: '25%', label: 'CAGR for intelligent automation' },
-            { stat: '50%', label: 'plan full automation by 2027' }
+            { label: 'Market Gap', value: 'High Demand', desc: 'Enterprise need for AI execution in LATAM/Spain.' },
+            { label: 'Expansion', value: 'Spain Hub', desc: 'Bridgehead to the European Enterprise market.' },
+            { label: 'Profitability', value: 'Scalable ROI', desc: 'Efficient growth model with 650+ existing clients.' }
           ].map((item, i) => (
             <motion.div
               key={i}
               style={{
-                textAlign: 'center',
-                padding: '20px 35px',
-                background: `${colors.rocketRed}08`,
-                borderRadius: 16,
-                border: `1px solid ${colors.rocketRed}20`
+                padding: '20px 25px',
+                background: 'rgba(255,255,255,0.02)',
+                borderRadius: 12,
+                border: '1px solid rgba(255,255,255,0.05)'
               }}
-              whileHover={{ 
-                borderColor: colors.rocketRed + '40',
-                background: `${colors.rocketRed}12`
-              }}
+              whileHover={{ borderColor: 'rgba(255,255,255,0.15)', background: 'rgba(255,255,255,0.03)' }}
             >
-              <span style={{
-                fontSize: 32,
-                fontWeight: 900,
-                color: colors.rocketRed,
-                display: 'block',
-                textShadow: `0 0 20px ${colors.rocketRed}50`
-              }}>
-                {item.stat}
-              </span>
-              <span style={{ fontSize: 11, color: colors.white50 }}>
+              <span style={{ fontSize: 9, color: colors.rocketRed, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 {item.label}
               </span>
+              <div style={{ fontSize: 18, fontWeight: 800, color: colors.white, margin: '5px 0' }}>
+                {item.value}
+              </div>
+              <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.5)', lineHeight: 1.4, margin: 0 }}>
+                {item.desc}
+              </p>
             </motion.div>
           ))}
-        </motion.div>
-
-        {/* Source */}
-        <motion.span
-          style={{
-            display: 'block',
-            marginTop: 30,
-            textAlign: 'center',
-            fontSize: 10,
-            color: colors.white20
-          }}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.9 }}
-        >
-          Sources: Gartner, McKinsey, IDC 2024-2025
-        </motion.span>
+        </div>
       </SlideContent>
     </Slide>
   );
 };
+
+// Simple Starfield to match previous slides
+const Starfield = () => (
+  <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 0, opacity: 0.3 }}>
+    {Array.from({ length: 40 }).map((_, i) => (
+      <motion.div
+        key={i}
+        style={{
+          position: 'absolute',
+          left: `${Math.random() * 100}%`,
+          top: `${Math.random() * 100}%`,
+          width: 1.5,
+          height: 1.5,
+          borderRadius: '50%',
+          background: '#fff'
+        }}
+        animate={{ opacity: [0.1, 0.5, 0.1] }}
+        transition={{ duration: 2 + Math.random() * 2, repeat: Infinity }}
+      />
+    ))}
+  </div>
+);
 
 export default MarketSlide;

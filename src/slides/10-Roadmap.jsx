@@ -19,7 +19,7 @@ const milestones = [
 
 const RoadmapSlide = () => {
   return (
-    <Slide 
+    <Slide
       id="roadmap"
       background="linear-gradient(180deg, #050508 0%, #0a0812 100%)"
     >
@@ -42,7 +42,7 @@ const RoadmapSlide = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            🚀 Growth Roadmap
+            THE VISION
           </motion.span>
 
           <RevealMask delay={0.1} direction="up">
@@ -50,7 +50,8 @@ const RoadmapSlide = () => {
               fontSize: 'clamp(2rem, 4vw, 3rem)',
               fontWeight: 800
             }}>
-              Path to <span style={{ color: colors.rocketRed }}>$50M ARR</span> by 2028
+              To <span style={{ color: colors.rocketRed }}>$50M ARR</span>
+              <span style={{ display: 'block' }}>And Beyond</span>
             </h2>
           </RevealMask>
         </div>
@@ -76,7 +77,7 @@ const RoadmapSlide = () => {
               viewport={{ once: true }}
               transition={{ duration: 1.5 }}
             />
-            
+
             <defs>
               <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor={colors.white30} />
@@ -236,9 +237,9 @@ const RoadmapSlide = () => {
         >
           {/* Funding ask */}
           <div>
-            <span style={{ 
-              fontSize: 11, 
-              color: colors.white40, 
+            <span style={{
+              fontSize: 11,
+              color: colors.white40,
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
               display: 'block',
@@ -247,9 +248,9 @@ const RoadmapSlide = () => {
               Current Round
             </span>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 15, marginBottom: 10 }}>
-              <span style={{ 
-                fontSize: 48, 
-                fontWeight: 900, 
+              <span style={{
+                fontSize: 48,
+                fontWeight: 900,
                 color: colors.rocketRed,
                 textShadow: `0 0 30px ${colors.rocketRed}50`
               }}>
@@ -264,9 +265,9 @@ const RoadmapSlide = () => {
 
           {/* Use of funds */}
           <div>
-            <span style={{ 
-              fontSize: 11, 
-              color: colors.white40, 
+            <span style={{
+              fontSize: 11,
+              color: colors.white40,
               textTransform: 'uppercase',
               letterSpacing: '0.15em',
               display: 'block',
@@ -281,17 +282,17 @@ const RoadmapSlide = () => {
                 { label: 'Operations & Talent', pct: '15%' }
               ].map((item, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 15 }}>
-                  <span style={{ 
-                    fontSize: 16, 
-                    fontWeight: 700, 
+                  <span style={{
+                    fontSize: 16,
+                    fontWeight: 700,
                     color: colors.white,
                     minWidth: 45
                   }}>
                     {item.pct}
                   </span>
-                  <div style={{ 
-                    flex: 1, 
-                    height: 8, 
+                  <div style={{
+                    flex: 1,
+                    height: 8,
                     background: colors.white10,
                     borderRadius: 4,
                     overflow: 'hidden'

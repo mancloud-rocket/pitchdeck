@@ -301,3 +301,4 @@ export const BrainExplosion = ({ size = 400 }) => {
 
 export default BrainExplosion;
 
+

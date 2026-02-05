@@ -7,7 +7,7 @@ export const colors = {
   rocketRed: '#BC0017',
   rocketRedLight: '#E5003A',
   rocketRedGlow: 'rgba(188, 0, 23, 0.6)',
-  
+
   // Dark Theme
   dark900: '#050508',
   dark800: '#0A0A0F',
@@ -15,14 +15,14 @@ export const colors = {
   dark600: '#161B22',
   dark500: '#21262D',
   dark400: '#30363D',
-  
+
   // Accents
   cyan: '#00D4FF',
   cyanGlow: 'rgba(0, 212, 255, 0.5)',
   purple: '#A855F7',
   orange: '#FF6B35',
   gold: '#FFD700',
-  
+
   // Neutrals
   white: '#FFFFFF',
   white90: 'rgba(255, 255, 255, 0.9)',
@@ -45,7 +45,7 @@ export const animations = {
     exit: { opacity: 0, scale: 1.05 },
     transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
   },
-  
+
   // Staggered children
   staggerContainer: {
     animate: {
@@ -55,42 +55,42 @@ export const animations = {
       }
     }
   },
-  
+
   // Fade up
   fadeUp: {
     initial: { opacity: 0, y: 60 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
   },
-  
+
   // Fade in scale
   fadeInScale: {
     initial: { opacity: 0, scale: 0.8 },
     animate: { opacity: 1, scale: 1 },
     transition: { duration: 0.6, ease: [0.34, 1.56, 0.64, 1] }
   },
-  
+
   // Slide from left
   slideLeft: {
     initial: { opacity: 0, x: -100 },
     animate: { opacity: 1, x: 0 },
     transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
   },
-  
+
   // Slide from right
   slideRight: {
     initial: { opacity: 0, x: 100 },
     animate: { opacity: 1, x: 0 },
     transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] }
   },
-  
+
   // Number counter effect (for stats)
   countUp: {
     initial: { opacity: 0, scale: 0.5 },
     animate: { opacity: 1, scale: 1 },
     transition: { duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }
   },
-  
+
   // Glow pulse
   glowPulse: {
     animate: {
@@ -106,7 +106,7 @@ export const animations = {
       }
     }
   },
-  
+
   // Float animation
   float: {
     animate: {
@@ -119,7 +119,7 @@ export const animations = {
       }
     }
   },
-  
+
   // Orbit rotation
   orbit: {
     animate: {
@@ -131,7 +131,7 @@ export const animations = {
       }
     }
   },
-  
+
   // Draw SVG path
   drawPath: {
     initial: { pathLength: 0, opacity: 0 },
@@ -147,6 +147,8 @@ export const gradients = {
   darkRadialCyan: 'radial-gradient(ellipse at 70% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%), linear-gradient(180deg, #0A0A0F 0%, #050508 100%)',
   redGlow: 'radial-gradient(ellipse at center, rgba(188, 0, 23, 0.3) 0%, transparent 70%)',
   cyanGlow: 'radial-gradient(ellipse at center, rgba(0, 212, 255, 0.2) 0%, transparent 70%)',
+  deepSpace: 'linear-gradient(180deg, #020204 0%, #050508 100%)',
+  neuralBlue: 'linear-gradient(135deg, #00D4FF 0%, #0055FF 100%)',
 };
 
 export default { colors, animations, gradients };

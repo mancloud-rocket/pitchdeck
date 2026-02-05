@@ -35,7 +35,7 @@ const SuccessSlide = () => {
   ];
 
   return (
-    <Slide 
+    <Slide
       id="business"
       background="linear-gradient(180deg, #0D1117 0%, #050508 100%)"
     >
@@ -59,7 +59,7 @@ const SuccessSlide = () => {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
             >
-              Business Model
+              THE ENGINE
             </motion.span>
 
             <RevealMask delay={0.1} direction="up">
@@ -68,8 +68,8 @@ const SuccessSlide = () => {
                 fontWeight: 800,
                 marginBottom: 30
               }}>
-                <span style={{ color: colors.rocketRed }}>SaaS + Usage</span>
-                <span style={{ display: 'block' }}>Recurring Revenue</span>
+                <span style={{ color: colors.rocketRed }}>Recurring Revenue.</span>
+                <span style={{ display: 'block' }}>Infinite Scale.</span>
               </h2>
             </RevealMask>
 
@@ -85,7 +85,7 @@ const SuccessSlide = () => {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              Land with a pilot ($15K), expand as automation scales ($50K-200K+ annually). 
+              Land with a pilot ($15K), expand as automation scales ($50K-200K+ annually).
               Usage-based model aligns pricing with customer value.
             </motion.p>
 
@@ -114,9 +114,9 @@ const SuccessSlide = () => {
                   <span style={{ fontSize: 10, color: colors.white40, display: 'block' }}>
                     {metric.label}
                   </span>
-                  <span style={{ 
-                    fontSize: 26, 
-                    fontWeight: 800, 
+                  <span style={{
+                    fontSize: 26,
+                    fontWeight: 800,
                     color: colors.white,
                     display: 'block',
                     margin: '4px 0'

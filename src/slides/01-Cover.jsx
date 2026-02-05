@@ -1,211 +1,152 @@
 import { motion } from 'framer-motion';
 import { Slide, SlideContent } from '../components/Slide';
-import { ParticleField, GlowOrb, OrbitRings } from '../components/animations/ParticleField';
-import { AnimatedRocket } from '../components/animations/SVGAnimations';
-import { MorphingBlob, FloatingElement, RevealMask } from '../components/animations/AdvancedAnimations';
 import { colors } from '../styles/theme';
-
-// ═══════════════════════════════════════════════════════════════
-// SLIDE 01 - COVER (YC-STYLE)
-// One powerful statement + visual impact
+import { RevealMask, FloatingElement } from '../components/animations/AdvancedAnimations';
+// SLIDE 01 - COVER (CINEMATIC VIDEO)
+// Minimal content, maximum impact
 // ═══════════════════════════════════════════════════════════════
 
 const CoverSlide = () => {
   return (
-    <Slide 
-      id="cover"
-      background="linear-gradient(135deg, #050508 0%, #0a0512 50%, #0D1117 100%)"
-    >
-      {/* Animated morphing blobs */}
-      <motion.div
-        style={{ position: 'absolute', top: '10%', right: '10%', opacity: 0.4 }}
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 0.4, scale: 1 }}
-        transition={{ duration: 2 }}
-      >
-        <MorphingBlob size={500} color={colors.rocketRed} opacity={0.15} speed={10} />
-      </motion.div>
-      <motion.div
-        style={{ position: 'absolute', bottom: '20%', left: '5%', opacity: 0.3 }}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.3 }}
-        transition={{ duration: 2, delay: 0.5 }}
-      >
-        <MorphingBlob size={400} color={colors.cyan} opacity={0.1} speed={12} />
-      </motion.div>
-
-      {/* Particles */}
-      <ParticleField count={80} color="rgba(188, 0, 23, 0.4)" maxSize={3} />
-      
-      {/* Subtle grid */}
+    <Slide id="cover" background="#000">
+      {/* Video Background */}
       <div style={{
         position: 'absolute',
-        inset: 0,
-        backgroundImage: `
-          linear-gradient(rgba(188, 0, 23, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(188, 0, 23, 0.03) 1px, transparent 1px)
-        `,
-        backgroundSize: '80px 80px',
-        maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 70%)'
-      }} />
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+        zIndex: 0
+      }}>
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: 'absolute',
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.6 // Slightly darkened for text readability
+          }}
+        >
+          <source src="/assets/videos/hero-background.mp4" type="video/mp4" />
+        </video>
 
-      {/* Orbit rings */}
-      <motion.div
-        style={{
+        {/* Cinematic Vignette Overlay to focus center */}
+        <div style={{
           position: 'absolute',
-          left: '50%',
-          top: '42%',
-          transform: 'translate(-50%, -50%)'
-        }}
-        initial={{ opacity: 0, scale: 0.5 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.8, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <OrbitRings size={550} color={colors.rocketRed} rings={4} />
-      </motion.div>
+          inset: 0,
+          background: 'radial-gradient(circle at center, transparent 0%, #050508 90%)',
+          zIndex: 1
+        }} />
 
-      <SlideContent 
-        style={{ 
-          alignItems: 'center', 
+        {/* Subtle scanline texture for "screen" feel */}
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06))',
+          backgroundSize: '100% 2px, 3px 100%',
+          zIndex: 2,
+          pointerEvents: 'none'
+        }} />
+      </div>
+
+      <SlideContent
+        style={{
+          alignItems: 'center',
           textAlign: 'center',
           height: '100%',
-          justifyContent: 'center'
+          justifyContent: 'center',
+          zIndex: 10,
+          position: 'relative'
         }}
         stagger={false}
       >
-        {/* Floating Rocket */}
-        <FloatingElement amplitude={15} duration={5} rotation={3}>
-          <motion.div
-            initial={{ y: 80, opacity: 0, scale: 0.8 }}
-            animate={{ y: 0, opacity: 1, scale: 1 }}
-            transition={{ 
-              duration: 1.2, 
-              ease: [0.16, 1, 0.3, 1],
-              delay: 0.2 
-            }}
-          >
-            <AnimatedRocket size={160} />
-          </motion.div>
-        </FloatingElement>
-
-        {/* Main headline with reveal */}
-        <RevealMask delay={0.6} direction="up">
-          <motion.h1 
-            style={{ 
-              fontSize: 'clamp(3rem, 8vw, 6.5rem)',
-              fontWeight: 900,
-              marginTop: 30,
-              marginBottom: 0,
-              lineHeight: 0.95,
-              letterSpacing: '-0.03em'
-            }}
-          >
-            <span style={{ 
-              display: 'block', 
-              color: colors.white,
-              textShadow: '0 0 80px rgba(255,255,255,0.1)'
-            }}>
-              AI Agents That
-            </span>
-          </motion.h1>
-        </RevealMask>
-        
-        <RevealMask delay={0.8} direction="up">
-          <motion.h1 
-            style={{ 
-              fontSize: 'clamp(3rem, 8vw, 6.5rem)',
-              fontWeight: 900,
-              marginBottom: 30,
-              lineHeight: 0.95,
-              letterSpacing: '-0.03em'
-            }}
-          >
-            <span 
-              className="text-gradient"
-              style={{ 
-                display: 'block',
-                filter: 'drop-shadow(0 0 60px rgba(188, 0, 23, 0.4))'
-              }}
+        {/* Main headline - Centered & Powerful */}
+        <motion.div
+          animate={{
+            y: [-12, 12, -12],
+            scale: [1, 1.03, 1]
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut"
+          }}
+          style={{ width: '100%', display: 'flex', justifyContent: 'center' }}
+        >
+          <RevealMask delay={0.5} direction="up" style={{ overflow: 'visible' }}>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8, y: 40, filter: 'blur(20px)' }}
+              animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
             >
-              Work For You
-            </span>
-          </motion.h1>
-        </RevealMask>
+              <img
+                src="/assets/images/logo-white.png"
+                alt="Rocketbot Logo"
+                style={{
+                  width: 'clamp(350px, 60vw, 800px)',
+                  height: 'auto',
+                  display: 'block'
+                }}
+              />
+            </motion.div>
+          </RevealMask>
+        </motion.div>
 
-        {/* Value prop */}
+        {/* Minimal Subtitle */}
         <motion.p
           style={{
-            fontSize: 'clamp(1.1rem, 2vw, 1.4rem)',
-            color: colors.white50,
-            maxWidth: 750,
-            lineHeight: 1.6,
-            marginBottom: 50
+            marginTop: 30,
+            fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
+            color: colors.white70,
+            fontWeight: 500,
+            letterSpacing: '0.05em',
+            textTransform: 'uppercase'
           }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.5, duration: 1 }}
         >
-          The enterprise automation platform combining <span style={{ color: colors.white70 }}>RPA + Agentic AI</span>
-          <br />
-          <span style={{ color: colors.rocketRed }}>$3.2M ARR</span> • <span style={{ color: colors.cyan }}>650+ enterprises</span> • <span style={{ color: colors.purple }}>#1 in LATAM, expanding globally</span>
+          The Enterprise Automation Platform
         </motion.p>
 
-        {/* Funding badge */}
+        {/* Bottom Bar - Minimal Glass */}
         <motion.div
           style={{
+            position: 'absolute',
+            bottom: 60,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            padding: '12px 30px',
+            background: 'rgba(255, 255, 255, 0.03)',
+            backdropFilter: 'blur(10px)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: 50,
             display: 'flex',
-            gap: 15,
+            gap: 30,
             alignItems: 'center'
           }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5, duration: 0.6 }}
+          transition={{ delay: 2, duration: 0.8 }}
         >
-          <motion.div
-            style={{
-              padding: '12px 28px',
-              background: `linear-gradient(135deg, ${colors.rocketRed}20, ${colors.rocketRed}05)`,
-              border: `1px solid ${colors.rocketRed}40`,
-              borderRadius: 30,
-              fontSize: 14,
-              fontWeight: 700,
-              color: colors.white
-            }}
-            whileHover={{ 
-              scale: 1.05,
-              boxShadow: `0 0 40px ${colors.rocketRed}40`
-            }}
-          >
-            🚀 Raising <span style={{ color: colors.rocketRed }}>$1.5M</span> Bridge Round
-          </motion.div>
+          {[
+            { label: 'ARR', value: '$3.2M' },
+            { label: 'Clients', value: '650+' },
+            { label: 'Market', value: '#1 LATAM' }
+          ].map((item, i) => (
+            <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+              <span style={{ color: colors.white40, fontSize: 12, textTransform: 'uppercase', fontWeight: 600 }}>{item.label}</span>
+              <span style={{ color: colors.white, fontSize: 14, fontWeight: 700 }}>{item.value}</span>
+              {i < 2 && <div style={{ width: 1, height: 12, background: 'rgba(255,255,255,0.1)', marginLeft: 30 }} />}
+            </div>
+          ))}
         </motion.div>
 
-        {/* Scroll indicator */}
-        <motion.div
-          style={{
-            position: 'absolute',
-            bottom: 50,
-            left: '50%',
-            transform: 'translateX(-50%)',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: 8
-          }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.5 }}
-        >
-          <motion.div
-            style={{
-              width: 1,
-              height: 40,
-              background: `linear-gradient(to bottom, ${colors.rocketRed}, transparent)`
-            }}
-            animate={{ scaleY: [0, 1, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
-        </motion.div>
       </SlideContent>
     </Slide>
   );

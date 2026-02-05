@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Slide, SlideContent } from '../components/Slide';
 import { GlowOrb } from '../components/animations/ParticleField';
 import { CircuitLines } from '../components/animations/SVGAnimations';
+import RoboticHand from '../components/animations/RoboticHand';
 import { RevealMask, Card3D, MorphingBlob } from '../components/animations/AdvancedAnimations';
 import { colors } from '../styles/theme';
 
@@ -35,7 +36,7 @@ const WhyNowSlide = () => {
   ];
 
   return (
-    <Slide 
+    <Slide
       id="whynow"
       background="linear-gradient(135deg, #08050a 0%, #0D1117 100%)"
     >
@@ -70,12 +71,29 @@ const WhyNowSlide = () => {
       <SlideContent>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 60 }}>
+          <motion.span
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              color: colors.rocketRed,
+              textTransform: 'uppercase',
+              letterSpacing: '0.2em',
+              marginBottom: 15,
+              display: 'block'
+            }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            THE MOMENTUM
+          </motion.span>
+
           <RevealMask delay={0.1} direction="up">
             <h2 style={{
               fontSize: 'clamp(2.5rem, 5vw, 4rem)',
               fontWeight: 900
             }}>
-              Why <span style={{ color: colors.rocketRed }}>Now</span>?
+              The Stars Are <span style={{ color: colors.rocketRed }}>Finally Aligned.</span>
             </h2>
           </RevealMask>
           <motion.p
@@ -94,73 +112,93 @@ const WhyNowSlide = () => {
         </div>
 
         {/* Reasons grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
-          gap: 25,
-          maxWidth: 1000,
-          margin: '0 auto'
-        }}>
-          {reasons.map((reason, i) => (
-            <Card3D key={i} intensity={10}>
-              <motion.div
-                style={{
-                  padding: 35,
-                  background: `linear-gradient(135deg, ${colors.rocketRed}08, transparent)`,
-                  borderRadius: 24,
-                  border: `1px solid ${colors.rocketRed}25`,
-                  display: 'flex',
-                  gap: 25,
-                  alignItems: 'flex-start'
-                }}
-                initial={{ opacity: 0, y: 30, x: i % 2 === 0 ? -20 : 20 }}
-                whileInView={{ opacity: 1, y: 0, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + (i * 0.1) }}
-                whileHover={{
-                  borderColor: colors.rocketRed + '50',
-                  background: `linear-gradient(135deg, ${colors.rocketRed}12, ${colors.rocketRed}05)`
-                }}
-              >
-                {/* Icon */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: 40, alignItems: 'center' }}>
+
+          {/* Left Column - Reasons Grid */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: 20
+          }}>
+            {reasons.map((reason, i) => (
+              <Card3D key={i} intensity={10}>
                 <motion.div
                   style={{
-                    width: 60,
-                    height: 60,
-                    borderRadius: 16,
-                    background: `${colors.rocketRed}15`,
+                    padding: 25,
+                    background: `linear-gradient(135deg, ${colors.rocketRed}08, transparent)`,
+                    borderRadius: 20,
+                    border: `1px solid ${colors.rocketRed}25`,
+                    height: '100%',
                     display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: 28,
-                    flexShrink: 0
+                    flexDirection: 'column',
+                    gap: 15
                   }}
-                  whileHover={{ scale: 1.1, rotate: 5 }}
+                  initial={{ opacity: 0, y: 30, x: -20 }}
+                  whileInView={{ opacity: 1, y: 0, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + (i * 0.1) }}
+                  whileHover={{
+                    borderColor: colors.rocketRed + '50',
+                    background: `linear-gradient(135deg, ${colors.rocketRed}12, ${colors.rocketRed}05)`
+                  }}
                 >
-                  {reason.icon}
-                </motion.div>
+                  {/* Icon */}
+                  <motion.div
+                    style={{
+                      width: 50,
+                      height: 50,
+                      borderRadius: 14,
+                      background: `${colors.rocketRed}15`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontSize: 24
+                    }}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                  >
+                    {reason.icon}
+                  </motion.div>
 
-                {/* Content */}
-                <div>
-                  <h3 style={{
-                    fontSize: 20,
-                    fontWeight: 800,
-                    color: colors.rocketRed,
-                    marginBottom: 10
-                  }}>
-                    {reason.title}
-                  </h3>
-                  <p style={{
-                    fontSize: 14,
-                    color: colors.white50,
-                    lineHeight: 1.6
-                  }}>
-                    {reason.desc}
-                  </p>
-                </div>
-              </motion.div>
-            </Card3D>
-          ))}
+                  {/* Content */}
+                  <div>
+                    <h3 style={{
+                      fontSize: 18,
+                      fontWeight: 800,
+                      color: colors.rocketRed,
+                      marginBottom: 8
+                    }}>
+                      {reason.title}
+                    </h3>
+                    <p style={{
+                      fontSize: 13,
+                      color: colors.white50,
+                      lineHeight: 1.5
+                    }}>
+                      {reason.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              </Card3D>
+            ))}
+          </div>
+
+          {/* Right Column - Robotic Hand Animation */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            style={{ height: '100%', minHeight: 450, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+          >
+            <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+              {/* Background circuit effect behind hand */}
+              <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0.3, zIndex: 0 }}>
+                <CircuitLines width="100%" height="100%" />
+              </div>
+              <div style={{ position: 'relative', zIndex: 1, width: '100%', height: '100%' }}>
+                <RoboticHand />
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Closing statement */}

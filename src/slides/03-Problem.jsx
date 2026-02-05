@@ -30,7 +30,7 @@ const ProblemSlide = () => {
   ];
 
   return (
-    <Slide 
+    <Slide
       id="problem"
       background="linear-gradient(135deg, #150508 0%, #0A0508 50%, #050508 100%)"
     >
@@ -38,7 +38,7 @@ const ProblemSlide = () => {
       <BloodDrops count={20} />
       <BigBloodDrop x={15} delay={0} />
       <BigBloodDrop x={85} delay={2} />
-      
+
       <GlowOrb size={600} color={colors.rocketRed} x="30%" y="50%" blur={200} opacity={0.15} />
 
       {/* Dramatic red accent line */}
@@ -78,7 +78,7 @@ const ProblemSlide = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              💀 The Problem
+              THE FRICTION
             </motion.span>
 
             <RevealMask delay={0.2} direction="up">
@@ -88,15 +88,14 @@ const ProblemSlide = () => {
                 lineHeight: 1.1,
                 marginBottom: 30
               }}>
-                Enterprises are
-                <span style={{ 
-                  display: 'block', 
+                Manual Work Is
+                <span style={{
+                  display: 'block',
                   color: colors.rocketRed,
                   textShadow: `0 0 60px ${colors.rocketRed}50`
                 }}>
-                  bleeding money
+                  The Silent Killer.
                 </span>
-                on manual work
               </h2>
             </RevealMask>
 

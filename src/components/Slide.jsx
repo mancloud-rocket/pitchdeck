@@ -187,3 +187,4 @@ export const SlideFromRight = ({ children, delay = 0, className = '', style = {}
 
 export default Slide;
 
+

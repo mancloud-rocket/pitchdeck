@@ -209,3 +209,4 @@ export const TypingText = ({
 
 export default AnimatedText;
 
+

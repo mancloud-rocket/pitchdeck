@@ -126,3 +126,4 @@ export const BigBloodDrop = ({ x = 50, delay = 0 }) => {
 
 export default BloodDrops;
 
+
